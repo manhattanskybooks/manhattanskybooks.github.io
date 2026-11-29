@@ -76,6 +76,11 @@
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
   nav a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   nav a:hover { color: var(--fg); text-decoration: none; }
+  .brand span { white-space: nowrap; }
+  @media (max-width: 720px) {
+    header.top .wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+    nav ul { justify-content: flex-start; gap: 8px 18px; }
+  }
 
   /* Hero */
   .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 36px; padding-block: 48px 56px; align-items: center; }
@@ -176,6 +181,7 @@
       <ul>
         <li><a href="#book">The Book</a></li>
         <li><a href="#series">The Series</a></li>
+        <li><a href="/notes/">Field Notes</a></li>
         <li><a href="#author">Author</a></li>
         <li><a href="#list">Sign up</a></li>
       </ul>
