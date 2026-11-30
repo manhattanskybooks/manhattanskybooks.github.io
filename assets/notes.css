@@ -52,6 +52,9 @@ nav a:hover, nav a[aria-current] { color: var(--fg); text-decoration: none; }
 article.note { max-width: 41em; margin: 0 auto; padding-block: 60px 24px; display: grid; gap: 22px; }
 article.note h1 { font-size: clamp(2.8rem, 7.5vw, 4.6rem); }
 article.note .dek { font-size: 1.2rem; color: var(--gold-2); }
+article.note figure { margin: 6px 0 0; }
+article.note figure img { width: 100%; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+article.note figcaption { font-size: 0.88rem; color: var(--muted); padding-top: 10px; }
 article.note .body { display: grid; gap: 1.15em; font-size: 1.09rem; line-height: 1.72; padding-top: 10px; border-top: 1px solid var(--line); }
 article.note .body p:first-child { padding-top: 22px; }
 article.note .body h2 { font-size: 1.9rem; margin-top: 0.6em; }
