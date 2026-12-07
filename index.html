@@ -168,6 +168,18 @@
     .cover:hover img { transform: translateY(-4px); }
   }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1889623618696092');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1889623618696092&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -279,7 +291,7 @@
                 <button disabled="disabled" style="display: none;" type="button" class="loading btn">Joining…</button>
               </div>
               <input type="hidden" name="anticsrf" value="true">
-              <p class="fine">No spam, no sharing, one click to leave. Published by Manhattansky Books.</p>
+              <p class="fine">No spam, no sharing, one click to leave. This site uses the Meta pixel to measure ads. Published by Manhattansky Books.</p>
             </form>
           </div>
           <div class="ml-form-successBody row-success" style="display: none">
@@ -328,6 +340,7 @@
     var $ = ml_jQuery || jQuery;
     $('.ml-subscribe-form-48913483 .row-success').show();
     $('.ml-subscribe-form-48913483 .row-form').hide();
+    if (window.fbq) fbq('track', 'Lead', {content_name: 'The Cornerstone'});
   }
 </script>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
