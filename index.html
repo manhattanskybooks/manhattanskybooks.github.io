@@ -121,6 +121,13 @@
   .book .meta { font-size: 0.9rem; color: var(--muted); }
   .book.next h3 { color: var(--muted); }
   @media (min-width: 680px) { .books { grid-template-columns: repeat(2, 1fr); } }
+  .details { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 40em; font-size: 0.92rem; }
+  .details dt { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .details dd { margin: 0; color: var(--fg); min-width: 0; }
+  .book .mini { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; }
+  .book .mini img { width: 72px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
+  .book .blurb-sm { font-size: 0.92rem; color: var(--muted); }
+  @media (min-width: 980px) { .books { grid-template-columns: repeat(3, 1fr); } }
 
   /* Sign-up */
   .signup { background: var(--bg-2); }
@@ -237,6 +244,15 @@ fbq('track', 'PageView');
         <p>They have sixty-four minutes before a solvent fire takes out four floors and every piece of evidence on them. A hundred stories of locked stairwell between them and the room where it gets triggered. Four teams in the well, coming down.</p>
         <p class="close">Nobody is coming for them. The Commissioner of Police locked the doors.</p>
       </div>
+      <dl class="details">
+        <dt>Series</dt><dd>On the Seventh Day, Book One</dd>
+        <dt>Author</dt><dd>J. Carter Hunt</dd>
+        <dt>Publisher</dt><dd>Manhattansky Books</dd>
+        <dt>Release</dt><dd>April 6, 2027</dd>
+        <dt>Paperback</dt><dd>ISBN 979-8-9828628-0-8 · 274 pages</dd>
+        <dt>Ebook</dt><dd>ISBN 979-8-9828628-1-5</dd>
+        <dt>Language</dt><dd>English</dd>
+      </dl>
     </div>
   </section>
 
@@ -248,6 +264,17 @@ fbq('track', 'PageView');
         <p class="lede muted">Companies that began as something else, and only look clean now. One tower at a time.</p>
       </div>
       <div class="books">
+        <article class="book" id="cornerstone">
+          <p class="num">Book 0.5 · Free story</p>
+          <div class="mini">
+            <img src="/assets/cornerstone-cover.jpg" width="800" height="1280" alt="The cover of The Cornerstone." loading="lazy">
+            <div>
+              <h3>The Cornerstone</h3>
+              <p class="meta">New York · November 1903</p>
+              <p class="blurb-sm">A short story. Ebook, free to everyone on the list. Published by Manhattansky Books, November 2026.</p>
+            </div>
+          </div>
+        </article>
         <article class="book">
           <p class="num">Book One</p>
           <h3>The Cathedral</h3>
