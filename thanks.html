@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you — J. Carter Hunt</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Landing page for the one-tap answers in the day-5 CORNERSTONE email (?r=loved|liked|notyet).
+     Same palette as the home page: black glass, sunset gold, cream type. */
+  :root {
+    --bg: #0e0e10;
+    --fg: #f1ece0;
+    --muted: #a7a195;
+    --line: #2a2a2f;
+    --gold: #d4a44c;
+    --gold-2: #f0d39a;
+    --display: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  a { color: var(--gold-2); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  main {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 64px max(20px, env(safe-area-inset-right, 0px)) 64px max(20px, env(safe-area-inset-left, 0px));
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin: 0 0 24px;
+  }
+  p { margin: 0 0 18px; }
+  .sign { color: var(--muted); margin-top: 28px; }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">The Cornerstone</p>
+  <h1 id="head">Thank you.</h1>
+  <div id="body">
+    <p>Your answer came through. If you want to say more, reply to my email. I read every reply myself.</p>
+  </div>
+  <p class="sign">Look up.<br>J. Carter Hunt</p>
+  <footer>
+    THE CATHEDRAL, On the Seventh Day, Book One. April 6, 2027.<br>
+    <a href="/">manhattanskybooks.com</a>
+  </footer>
+</main>
+<script>
+  // Swap the message for the answer the reader tapped. Unknown or missing ?r keeps the default above.
+  (function () {
+    var copy = {
+      loved: {
+        head: "That means a lot.",
+        body: ["Thank you for reading it.", "If you have a minute, reply to my email and tell me what stuck with you. A line, a character, a moment. Even one sentence helps, and I read every reply myself."]
+      },
+      liked: {
+        head: "Thank you.",
+        body: ["I want the next one to be better.", "If you have a minute, reply to my email and tell me what didn't land for you, and what did. Honest answers help the most."]
+      },
+      notyet: {
+        head: "No rush.",
+        body: ["Your copy is waiting in the first email I sent you, whenever you're ready.", "When you finish, reply and tell me what you thought. I read every reply myself."]
+      }
+    };
+    var r = new URLSearchParams(location.search).get("r");
+    var c = copy[r];
+    if (!c) return;
+    document.getElementById("head").textContent = c.head;
+    var box = document.getElementById("body");
+    box.textContent = "";
+    c.body.forEach(function (t) {
+      var p = document.createElement("p");
+      p.textContent = t;
+      box.appendChild(p);
+    });
+  })();
+</script>
+</body>
+</html>
